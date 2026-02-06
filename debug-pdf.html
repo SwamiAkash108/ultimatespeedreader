@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Chapter Debug</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #output { margin-top: 20px; white-space: pre-wrap; background: #f0f0f0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>PDF Chapter Extraction Debug</h1>
+    <p>Upload the Brahmacharya PDF to see if chapters are extracted:</p>
+    <input type="file" id="fileInput" accept=".pdf" />
+    <div id="output"></div>
+
+    <script type="module">
+        import { extractTextFromPDF } from './src/utils/pdfProcessor.js';
+
+        document.getElementById('fileInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const output = document.getElementById('output');
+            output.textContent = 'Processing PDF...\n\n';
+
+            try {
+                const result = await extractTextFromPDF(file);
+                
+                output.textContent += `Title: ${result.title}\n`;
+                output.textContent += `Total words: ${result.text.split(/\s+/).filter(w => w.length > 0).length}\n`;
+                output.textContent += `Sections found: ${result.sections?.length || 0}\n\n`;
+                
+                if (result.sections && result.sections.length > 0) {
+                    output.textContent += '=== Sections ===\n';
+                    result.sections.forEach((section, i) => {
+                        output.textContent += `${i + 1}. "${section.title}" at word index ${section.index}\n`;
+                    });
+                } else {
+                    output.textContent += '⚠️ NO SECTIONS FOUND!\n';
+                    output.textContent += 'Check the browser console for debug logs.\n';
+                }
+            } catch (error) {
+                output.textContent += `Error: ${error.message}\n`;
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>

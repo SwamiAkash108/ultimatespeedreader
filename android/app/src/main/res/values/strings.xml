@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SpeedReader</string>
+    <string name="title_activity_main">SpeedReader</string>
+    <string name="package_name">com.example.speedreader</string>
+    <string name="custom_url_scheme">com.example.speedreader</string>
+</resources>
